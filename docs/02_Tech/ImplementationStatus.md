@@ -25,7 +25,7 @@
 | 페이즈 1 전구 점등 | ✅ | `Actors/Room/OecStackIndicator`, `OecStackBulb`, `Interfaces/OecStackDisplayInterface` | `OnStackChanged` 구독, 전구별 `StackOrder`(1~5)로 자동 정렬, 바뀐 칸만 켜고 끔. 꺼짐/켜짐 머티리얼 교체 + 포인트 라이트 |
 | 치트 커맨드 | ✅ | `Core/OecCheatManager` | |
 | 스택(전구) | ⚠️ | `OecEventSubsystem`, `OecStageManagerSubsystem` | **두 곳에 따로 존재** (아래 버그 1) |
-| 페이즈 전환 | ⚠️ | `OecStageManagerSubsystem::ChangePhase` | 델리게이트만 있고 실제 연출·문 개방 연결 없음 (블루프린트 미확인) |
+| 페이즈 전환 연출 (가짜 탈출 → 메인 문 → 조롱 → 질문 재개) | 🔧 | `OecTerminalBase` (`EOecTerminalState`), `OecStageManagerSubsystem::NotifyMainDoorOpened` | 빌드 확인, 플레이 미확인 (2026-11-19). [PhaseTransition.md](PhaseTransition.md) |
 | 문 (스택 소모 개방) | ✅ | `OecDoorBase` | |
 | 복도 방 랜덤 배치 | ✅ | `GeneratePhase2Rooms` | 문 8개 위치에 방 레벨 인스턴스 스트리밍 |
 | 에어락 → 복도 2 이동 | ❌ | | GDD 5.4 신규 |
@@ -38,7 +38,7 @@
 | 몬스터 AI (시야, BT, 공격, 사망) | ✅ | `OecAIController`, `OecMonsterBase`, `OecGA_MonsterAttack` | 골렘 N/R/SR |
 | 풀링 | ✅ | `OecPoolingSubsystem` | 몬스터에 적용. 사망·반납 시 AI 시야·BT·어빌리티·이동 정지, 중복 반납 방지 ([TS-003](../03_Troubleshooting/TS-003_몬스터_사망_후_시야_유지.md)) |
 | 정신력 수치와 UI 바 | ⚠️ | `OecPlayerAttributeSet`, `OecStatPanelWidget` | 시작값 80, MaxSanity 100, 0~Max 클램프 추가 (M1). 답변·피격 감소와 단계 효과는 M2 |
-| 정신력 5단계 효과 | ❌ | `FSanityStaticData` | 구조체만 존재 |
+| 정신력 5단계 효과, 피격 30당 -5, 패닉 글자 깨짐 | 🔧 | `Components/OecSanityComponent`, `FSanityStaticData`, `OecTerminalBase::GarbleText` | 빌드 확인, 플레이 미확인 (2026-11-19). 데이터 테이블·GE 3개는 에디터 작업. [SanitySystem.md](SanitySystem.md) |
 | AnswerCount | ❌ | | TODO |
 | 플레이어 사망 | ❌ | | |
 | 엔딩 | ❌ | | |

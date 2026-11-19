@@ -4,11 +4,8 @@
 결과는 각 항목 옆에 ✅ / ❌ (+ 출력 로그 (Output Log) 한 줄)로 적어 주면 그대로 원인을 찾는다.
 
 ## 0. 시작 전 준비
-- [ ] 버프 GE 4개 (무한 (Infinite)) 생성, 프로젝트 설정 Choice Buff Effects 등록 ([ChoiceSystem.md](ChoiceSystem.md) 8.2)
-- [ ] `DT_QuestionStaticData`를 `ProjectData/QuestionStaticData_All.json`으로 다시 임포트 (버프 질문의 Value가 지속 답변 수로 바뀜)
-- [ ] 단말기 디테일 › Question Type Weights / Phase 2 Question Type Weights 입력 ([QuestionSystem.md](QuestionSystem.md) 7.2)
-- [ ] (탈출 확인용) `L_Test_Exit`에 `OecRunEndTrigger` 배치 ([RunSystem.md](RunSystem.md) 9장)
-- [ ] `DT_RoomEvent` 임포트 + 프로젝트 설정 등록, 메인 방에 이벤트 기준점 배치, 이벤트 아이템 5행 추가 ([EventSystem.md](EventSystem.md) 5장)
+- [에디터 작업 목록](EditorTasks.md)의 **A 구역(A-1 ~ A-12)**을 먼저 끝낸다. 진행 상황은 그 문서의 체크박스로 관리한다.
+- (탈출 확인용) B-2 탈출 트리거 배치
 
 ## 1. 시작과 튜토리얼
 | # | 확인 | 기대 결과 | 관련 |
@@ -45,8 +42,9 @@
 ## 5. 페이즈 1 끝까지
 | # | 확인 | 기대 결과 |
 |---|---|---|
-| 5-1 | 전구 5개 | 페이즈 2로 전환, 투하구에서 열쇠가 떨어짐 (착지 소리). 메인 문은 닫힌 채 |
+| 5-1 | 전구 5개 | 페이즈 2로 전환, 투하구에서 열쇠가 떨어짐 (착지 소리). 메인 문은 닫힌 채. 단말기에 "축하합니다. 탈출입니다.", 선택지 없음, 버튼에 E 표시 없음 |
 | 5-1a | 열쇠를 줍고 메인 문 앞에서 E | 열쇠 1개 소모, 문 열림. 열쇠 없이 E → 열리지 않음 (로그 "열쇠 부족") |
+| 5-1c | 메인 문을 연 뒤 | 1.5초 뒤 단말기에 조롱 문구, 5초 뒤 페이즈 2 질문 재개 ([PhaseTransition.md](PhaseTransition.md)) |
 | 5-1b | 페이즈 2에서 스택 선택지 | 버튼 문구 "열쇠 1개 획득", 고르면 열쇠가 떨어짐 → 복도 방 문을 열쇠로 엶 |
 | 5-2 | 걸린 답변 수 | 튜토리얼 포함 몇 번 답했는지 기록 (설계 예상: 평균 21회, 운 나쁘면 27회 안팎) |
 | 5-3 | 페이즈 1 끝 정신력 | 기록 (계산 예상: 약 42) |
@@ -64,6 +62,13 @@
 | E-8 | `OecGiveItem EV_Silencer` → 사용 → 몬스터 소환 | 몬스터가 나오지 않음 |
 | E-9 | `OecGiveItem EV_ChaosCube` → 사용 | 무작위 이벤트 |
 | E-10 | (페이즈 2 이벤트, 선택) `OecSetPhase 2` 후 `OecRunEffect Effect.Event.Start 1 Event_Turret` 등 | 터렛을 총으로 부수면 성공, 압력판·전기 바닥·레이저·보급 상자 동작 ([EventSystem.md](EventSystem.md) 3장) |
+
+## 5-2. 정신력 ([SanitySystem.md](SanitySystem.md) 6장)
+| # | 확인 | 기대 결과 |
+|---|---|---|
+| S-1 | 몬스터에게 합계 30 이상 맞기 | 로그 `피격 누적으로 정신력 -5` |
+| S-2 | `OecSetSanity 90` / `20` / `3` / `50` | 각성(빨라짐) / 두려움(최대 체력 90) / 패닉(단말기 글자 깨짐) / 노멀 |
+| S-3 | 패닉 상태에서 답변 | 새 질문도 깨진 글자로 나옴, 버튼은 정상 동작 |
 
 ## 6. 회차 반복
 | # | 확인 | 기대 결과 |

@@ -3,6 +3,8 @@
 원칙: **기능을 먼저 완성하고, 질문지는 마지막에 한 번에 작성한다.** 그 전까지는 테스트용 질문 몇 개로 돌린다.
 
 ## ▶ 다음 작업 (2026-11-16 기준)
+> 에디터에서 할 일은 [EditorTasks.md](EditorTasks.md)에 모아 체크박스로 관리한다 (2026-11-19). 아래 1~3번은 그 문서의 B-1, B-5, B-3과 같다.
+
 1. **에디터에서 방 어두워짐 확인**: `OecRoomEnvironmentActor`의 Darken Lights에 방 조명 지정 → `OecRunEffect Effect.Env.Darken 2`로 확인 ([ChoiceSystem.md 6.4](ChoiceSystem.md))
 2. **상호작용 개편 확인**: 범위 콜리전 + 시선 선택 ([InteractionAndMelee.md 1.3](InteractionAndMelee.md))
 3. **근접 무기 에디터 연결**: 검 블루프린트, GA, 데이터 테이블 행, 몽타주 노티파이 ([InteractionAndMelee.md 2.3](InteractionAndMelee.md))
@@ -50,16 +52,15 @@
 - [x] 전구 에디터 배치와 동작 확인 (사용자 확인, 2026-11-16)
 - [x] 상호작용 개편 C++: 범위 콜리전 후보 + 시선 선택 ([InteractionAndMelee.md](InteractionAndMelee.md)) — 에디터 확인 대기
 - [x] 몬스터 사망·풀 반납 시 AI 시야·BT 정지, 풀링 연결 정리 ([TS-003](../03_Troubleshooting/TS-003_몬스터_사망_후_시야_유지.md)) — 에디터 확인 대기
-- [ ] 스택 보정 (N번 연속 실패 시 스택 선택지 보장)
-- [ ] 5개 점등 → 메인 방 문 개방 → "축하합니다, 탈출입니다" → 복도 공개 → 조롱 문구 연출
-- [ ] 정신력 감소 (답변 -2, 피격 30당 -5)
-- [ ] 플레이어 사망 처리
+- [x] 스택 보정 (N번 연속 실패 시 스택 선택지 보장) ([QuestionSystem.md](QuestionSystem.md))
+- [x] 5개 점등 → "축하합니다, 탈출입니다" → 열쇠로 메인 문 개방 → 조롱 문구 → 질문 재개 ([PhaseTransition.md](PhaseTransition.md), 플레이 미확인)
+- [x] 정신력 감소 (답변 -1, 피격 30당 -5), 정신력 5단계 효과와 패닉 글자 깨짐 ([SanitySystem.md](SanitySystem.md), 플레이 미확인)
+- [x] 플레이어 사망 처리 (회차 반복, [RunSystem.md](RunSystem.md))
 
 ## M3. 페이즈 2
 - [ ] 단말기 미니맵에서 방 선택 → 스택 소모 → 문 개방
 - [ ] 에어락 방 → 복도 2 이동
 - [ ] 보급 방, 위험 방 내용 랜덤화
-- [ ] 정신력 5단계 효과 (GE), 패닉 시 선택지 글자 깨짐
 - [ ] 미닫이 문 열림 연출 공통화 (`BP_PhaseDoor1/2`, `BP_MainDoor`의 중복 그래프 정리)
 
 ## M4. 엔딩과 연출
