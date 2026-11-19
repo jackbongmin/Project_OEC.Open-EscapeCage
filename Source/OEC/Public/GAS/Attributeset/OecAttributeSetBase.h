@@ -47,6 +47,7 @@ public:
     ATTRIBUTE_ACCESSORS(UOecAttributeSetBase, Defense)
 
         virtual void PreAttributeChange(const FGameplayAttribute& InAttribute, float& InNewValue) override;
+    virtual void PostAttributeChange(const FGameplayAttribute& InAttribute, float InOldValue, float InNewValue) override;
 protected:
     virtual void PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data) override;
 };

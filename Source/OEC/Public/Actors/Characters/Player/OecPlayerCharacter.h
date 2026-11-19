@@ -14,6 +14,7 @@
 
 class UCameraComponent;
 class UOecInteractionComponent;
+class UOecSanityComponent;
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
@@ -64,6 +65,10 @@ protected:
     // 상호작용 (레이저 쏘기)
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OEC|Interaction", meta = (AllowPrivateAccess = "true"))
     UOecInteractionComponent* InteractionComponent;
+
+    // 정신력 규칙 (단계 효과, 피격 시 감소)
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "OEC|Sanity", meta = (AllowPrivateAccess = "true"))
+    UOecSanityComponent* SanityComponent;
 
     // Enhanced Input 에셋 슬롯
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "OEC|Input", meta = (AllowPrivateAccess = "true"))

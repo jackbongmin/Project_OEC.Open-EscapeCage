@@ -6,6 +6,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/OecInteractionComponent.h"
+#include "Components/OecSanityComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Subsystems/OecQuickSlotSubsystem.h"
@@ -44,6 +45,7 @@ AOecPlayerCharacter::AOecPlayerCharacter()
     FirstPersonCamera->bUsePawnControlRotation = true;
 
     InteractionComponent = CreateDefaultSubobject<UOecInteractionComponent>(TEXT("InteractionComponent"));
+    SanityComponent = CreateDefaultSubobject<UOecSanityComponent>(TEXT("SanityComponent"));
 
     PlayerAttributeSet = CreateDefaultSubobject<UOecPlayerAttributeSet>(TEXT("PlayerAttributeSet"));
     GetCharacterMovement()->AirControl = 0.5f;

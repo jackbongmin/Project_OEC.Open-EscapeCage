@@ -1,0 +1,42 @@
+[
+	{
+		"Name": "Sanity_Awake",
+		"SanityState": "Awake",
+		"MinValue": 80,
+		"MaxValue": 100,
+		"SanityEffectClass": "/Game/01_OEC/07_GAS/GE/GE_Sanity_Awake.GE_Sanity_Awake_C",
+		"bIsPanic": false
+	},
+	{
+		"Name": "Sanity_Normal",
+		"SanityState": "Normal",
+		"MinValue": 30,
+		"MaxValue": 80,
+		"SanityEffectClass": "",
+		"bIsPanic": false
+	},
+	{
+		"Name": "Sanity_Fear",
+		"SanityState": "Fear",
+		"MinValue": 15,
+		"MaxValue": 30,
+		"SanityEffectClass": "/Game/01_OEC/07_GAS/GE/GE_Sanity_Fear.GE_Sanity_Fear_C",
+		"bIsPanic": false
+	},
+	{
+		"Name": "Sanity_Terror",
+		"SanityState": "Terror",
+		"MinValue": 5,
+		"MaxValue": 15,
+		"SanityEffectClass": "/Game/01_OEC/07_GAS/GE/GE_Sanity_Terror.GE_Sanity_Terror_C",
+		"bIsPanic": false
+	},
+	{
+		"Name": "Sanity_Panic",
+		"SanityState": "Panic",
+		"MinValue": 0,
+		"MaxValue": 5,
+		"SanityEffectClass": "/Game/01_OEC/07_GAS/GE/GE_Sanity_Terror.GE_Sanity_Terror_C",
+		"bIsPanic": true
+	}
+]

@@ -324,7 +324,10 @@ public:
 
 /*
 ===========================================================================
-정신력 데이터
+정신력 데이터 (DT_SanityStaticData, GDD 3.2)
+ - 판정: 정신력이 MinValue보다 크면 그 단계. MinValue가 높은 행부터 검사하고,
+   어느 행에도 걸리지 않으면 MinValue가 가장 낮은 행 (정신력 0 포함)
+ - MaxValue는 표 읽기용 (판정에는 쓰지 않음)
 ===========================================================================
 */
 USTRUCT(BlueprintType)
@@ -335,21 +338,21 @@ struct FSanityStaticData : public FTableRowBase
 public:
     // 이 데이터가 어떤 상태를 나타내는지 (핵심 식별자)
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    ESanityState SanityState;
+    ESanityState SanityState = ESanityState::Normal;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float MinValue;
+    float MinValue = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float MaxValue;
+    float MaxValue = 100.0f;
 
-    // 해당 단계에 진입했을 때 부여할 버프/디버프 (GAS 적용용)
+    // 이 단계에 있는 동안 걸어 둘 GE (지속 시간 정책 무한 (Infinite)). 단계를 벗어나면 제거된다. 비우면 효과 없음
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    TSubclassOf<UGameplayEffect> SanityEffectClass;
+    TSoftClassPtr<UGameplayEffect> SanityEffectClass;
 
-    // 패닉 상태 전용 (글자 도배 기믹 활성화)
+    // 패닉 단계 (단말기 질문·선택지 글자가 깨짐)
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    bool bIsPanic;
+    bool bIsPanic = false;
 };
 
 /*

@@ -16,6 +16,17 @@ void UOecAttributeSetBase::PreAttributeChange(const FGameplayAttribute& InAttrib
 {
 }
 
+void UOecAttributeSetBase::PostAttributeChange(const FGameplayAttribute& InAttribute, float InOldValue, float InNewValue)
+{
+	Super::PostAttributeChange(InAttribute, InOldValue, InNewValue);
+
+	// 최대 체력이 줄면 (정신력 단계 디버프 등) 현재 체력도 새 최대치에 맞춘다
+	if (InAttribute == GetMaxHealthAttribute() && GetHealth() > InNewValue)
+	{
+		SetHealth(InNewValue);
+	}
+}
+
 void UOecAttributeSetBase::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);

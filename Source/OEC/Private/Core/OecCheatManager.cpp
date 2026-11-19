@@ -10,6 +10,7 @@
 #include "Settings/OecGameDataSettings.h"
 #include "GAS/OecGameplayTags.h"
 #include "GAS/Attributeset/OecPlayerAttributeSet.h"
+#include "Components/OecSanityComponent.h"
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemGlobals.h"
 #include "GameplayTagsManager.h"
@@ -88,6 +89,11 @@ void UOecCheatManager::OecShowState()
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[State] 체력 %g | 정신력 %g"),
 			asc->GetNumericAttribute(UOecPlayerAttributeSet::GetHealthAttribute()), asc->GetNumericAttribute(UOecPlayerAttributeSet::GetSanityAttribute()));
+	}
+
+	if (const UOecSanityComponent* sanityComponent = GetPlayerPawn() ? GetPlayerPawn()->FindComponentByClass<UOecSanityComponent>() : nullptr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[State] 정신력 단계 %s%s"), *UEnum::GetDisplayValueAsText(sanityComponent->GetSanityState()).ToString(), sanityComponent->IsPanic() ? TEXT(" (패닉: 글자 깨짐)") : TEXT(""));
 	}
 
 	if (const UOecChoiceSubsystem* choiceSubsystem = GetChoiceSubsystem())

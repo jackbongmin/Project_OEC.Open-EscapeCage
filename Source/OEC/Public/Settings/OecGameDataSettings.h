@@ -63,6 +63,22 @@ public:
     UPROPERTY(Config, EditAnywhere, Category = "Stage", meta = (ClampMin = "0"))
     float RunAutoRestartDelay = 0.0f;
 
+    // 페이즈 1을 끝냈을 때 단말기에 띄우는 문구 (가짜 탈출. 메인 문을 열 때까지 질문이 멈춘다)
+    UPROPERTY(Config, EditAnywhere, Category = "Stage")
+    FText Phase1CompleteMessage;
+
+    // 메인 문을 연 뒤 단말기에 띄우는 조롱 문구 (여러 개면 무작위 1개)
+    UPROPERTY(Config, EditAnywhere, Category = "Stage")
+    TArray<FText> Phase2TauntMessages;
+
+    // 메인 문이 열리고 조롱 문구가 뜨기까지의 시간 (초)
+    UPROPERTY(Config, EditAnywhere, Category = "Stage", meta = (ClampMin = "0"))
+    float TauntDelaySeconds = 1.5f;
+
+    // 조롱 문구를 보여 준 뒤 질문을 다시 내기까지의 시간 (초)
+    UPROPERTY(Config, EditAnywhere, Category = "Stage", meta = (ClampMin = "0"))
+    float TauntDisplaySeconds = 5.0f;
+
     /* ==========================================
            질문 출제 규칙
         ========================================== */
@@ -86,6 +102,25 @@ public:
     // 답변할 때마다 바뀌는 정신력 (GDD 3.2. 음수 = 감소, 0 = 끔)
     UPROPERTY(Config, EditAnywhere, Category = "Question")
     float SanityChangePerAnswer = -1.0f;
+
+    /* ==========================================
+           정신력
+        ========================================== */
+    // 체력이 이만큼 깎일 때마다 아래 값만큼 정신력이 바뀐다 (GDD 3.2: 30. 0 = 끔)
+    UPROPERTY(Config, EditAnywhere, Category = "Sanity", meta = (ClampMin = "0"))
+    float SanityPenaltyHealthLoss = 30.0f;
+
+    // 위 체력 손실마다 바뀌는 정신력 (음수 = 감소)
+    UPROPERTY(Config, EditAnywhere, Category = "Sanity")
+    float SanityChangePerHealthLoss = -5.0f;
+
+    // 패닉 단계에서 선택지 문구가 깨지는 비율 (1 = 전부)
+    UPROPERTY(Config, EditAnywhere, Category = "Sanity", meta = (ClampMin = "0", ClampMax = "1"))
+    float PanicChoiceGarbleRatio = 1.0f;
+
+    // 패닉 단계에서 질문 문구가 깨지는 비율
+    UPROPERTY(Config, EditAnywhere, Category = "Sanity", meta = (ClampMin = "0", ClampMax = "1"))
+    float PanicQuestionGarbleRatio = 0.4f;
 
     /* ==========================================
            선택지 효과

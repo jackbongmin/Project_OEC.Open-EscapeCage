@@ -25,6 +25,9 @@ public:
 	const FItemStaticData* GetItemData(FName ItemID) const;
 	const FMonsterStaticData* GetMonsterData(FName MonsterID) const;
 	const FSanityStaticData* GetSanityData(FName SanityID) const;
+
+	// 정신력 단계 전체 (단계 판정용)
+	const TMap<FName, FSanityStaticData>& GetAllSanityData() const { return CachedSanityData; }
 	const FOecRoomEventData* GetRoomEventData(FName InEventID) const;
 
 	// 등록된 방 이벤트 ID 전체 (무작위 이벤트용)
