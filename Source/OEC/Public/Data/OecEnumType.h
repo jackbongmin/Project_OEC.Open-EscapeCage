@@ -85,6 +85,15 @@ enum class EOecGamePhase : uint8
     Phase2_Corridor     UMETA(DisplayName = "페이즈 2: 복도 탐색")
 };
 
+// 단말기 화면 상태 (페이즈 전환 연출 중에는 질문을 내지 않고 버튼을 잠근다)
+UENUM(BlueprintType)
+enum class EOecTerminalState : uint8
+{
+    Question        UMETA(DisplayName = "질문 출제"),
+    PhaseComplete   UMETA(DisplayName = "페이즈 1 완료 (가짜 탈출)"),
+    Taunt           UMETA(DisplayName = "조롱 문구 (질문 재개 전)")
+};
+
 UENUM(BlueprintType)
 enum class EDoorType : uint8
 {

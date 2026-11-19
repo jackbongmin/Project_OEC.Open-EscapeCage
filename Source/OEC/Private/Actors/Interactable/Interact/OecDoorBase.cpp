@@ -3,6 +3,7 @@
 
 #include "Actors/Interactable/Interact/OecDoorBase.h"
 #include "Subsystems/OecInventorySubsystem.h"
+#include "Subsystems/OecStageManagerSubsystem.h"
 #include "Settings/OecGameDataSettings.h"
 
 AOecDoorBase::AOecDoorBase()
@@ -67,4 +68,13 @@ void AOecDoorBase::Interact_Implementation(AActor* InInteractor)
     SetDoorState(true);
     SetInteractPromptVisible(false);
     UE_LOG(LogTemp, Log, TEXT("[%s] 열쇠 %d개로 개방"), *GetName(), RequiredKeyCount);
+
+    // 메인 문: 복도가 드러나는 순간 (단말기 조롱 문구 연출)
+    if (DoorType == EDoorType::MainDoor)
+    {
+        if (UOecStageManagerSubsystem* stageManager = GetGameInstance()->GetSubsystem<UOecStageManagerSubsystem>())
+        {
+            stageManager->NotifyMainDoorOpened();
+        }
+    }
 }

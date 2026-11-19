@@ -98,6 +98,12 @@ void UOecStageManagerSubsystem::ChangePhase(EOecGamePhase InNewPhase)
 
 }
 
+void UOecStageManagerSubsystem::NotifyMainDoorOpened()
+{
+	UE_LOG(LogTemp, Log, TEXT("메인 문 개방"));
+	OnMainDoorOpened.Broadcast();
+}
+
 void UOecStageManagerSubsystem::GeneratePhase2Rooms(int32 InCorridorLevel, const TArray<FTransform>& InDoorTransforms)
 {
     if (InDoorTransforms.Num() != 8)

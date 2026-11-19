@@ -12,6 +12,7 @@
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnStackChangedDelegate, int32, InCurrentStack, int32, InMaxStack);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPhaseChangedDelegate);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnKeyRewardedDelegate, int32, InKeyCount);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnMainDoorOpenedDelegate);
 /**
  * 
  */
@@ -34,6 +35,10 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "OEC|Stage")
 	void ChangePhase(EOecGamePhase InNewPhase);
+
+	// 메인 문이 열렸음을 알린다 (단말기: 가짜 탈출 문구 → 조롱 문구 → 질문 재개)
+	UFUNCTION(BlueprintCallable, Category = "OEC|Stage")
+	void NotifyMainDoorOpened();
 
 	// 데이터 Getter
 	UFUNCTION(BlueprintCallable, Category = "OEC|Stage")
@@ -67,6 +72,10 @@ public:
 	// 열쇠를 지급했을 때 (스택 보정 카운트, 연출)
 	UPROPERTY(BlueprintAssignable, Category = "OEC|Events")
 	FOnKeyRewardedDelegate OnKeyRewarded;
+
+	// 메인 문이 열렸을 때 (페이즈 2 공개 연출)
+	UPROPERTY(BlueprintAssignable, Category = "OEC|Events")
+	FOnMainDoorOpenedDelegate OnMainDoorOpened;
 
 private:
 
