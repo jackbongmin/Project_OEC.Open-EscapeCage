@@ -45,7 +45,7 @@ public:
     FName QuestionID;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    EQuestionType QuestionType;
+    EQuestionType QuestionType = EQuestionType::Story;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (MultiLine = "true"))
     FString QuestionText;
@@ -99,7 +99,7 @@ struct FRoomStaticData : public FTableRowBase
 
 public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    ERoomType RoomType;
+    ERoomType RoomType = ERoomType::Main;
 
     // 방 내부 레벨 (Level Instance나 별도 맵 경로)
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -191,13 +191,13 @@ struct FItemStaticData : public FTableRowBase
     FString ItemName;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Base")
-    UTexture2D* ItemIcon;
+    UTexture2D* ItemIcon = nullptr;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Base")
     FText ItemDescription;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Base")
-    EItemType ItemType;
+    EItemType ItemType = EItemType::Weapon;
 
     // 무기면 장착할 액터, 소모품이면 월드 효과용 액터
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Base")
@@ -229,10 +229,10 @@ struct FItemStaticData : public FTableRowBase
     FName UseAmmoItemCode; 
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon", meta = (EditCondition = "ItemType==EItemType::Weapon", EditConditionHides))
-    UAnimMontage* FireMontage; 
+    UAnimMontage* FireMontage = nullptr;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon", meta = (EditCondition = "ItemType==EItemType::Weapon", EditConditionHides))
-    UAnimMontage* ReloadMontage;
+    UAnimMontage* ReloadMontage = nullptr;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon", meta = (EditCondition = "ItemType==EItemType::Weapon", EditConditionHides))
     EOecWeaponState WeaponAnimState = EOecWeaponState::None;
@@ -292,13 +292,13 @@ public:
     TSoftClassPtr<APawn> MonsterClass;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float BaseHealth;
+    float BaseHealth = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float BaseDamage;
+    float BaseDamage = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float MoveSpeed;
+    float MoveSpeed = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
     FName DropItemCode;
@@ -310,10 +310,10 @@ public:
     TObjectPtr<UAnimMontage> DeathMontage;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float AttackRange;
+    float AttackRange = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float AttackRadius;
+    float AttackRadius = 0.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
     FName AttackSocketName;

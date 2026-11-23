@@ -104,42 +104,43 @@ void AOecMonsterBase::BeginPlay()
 	{
 		AbilitySystemComponent->InitAbilityActorInfo(this, this);
 
-		AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetHealthAttribute(), 100.0f);
-		AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetMaxHealthAttribute(), 100.0f);
-	
 		AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UOecAttributeSetBase::GetHealthAttribute()).AddUObject(this, &AOecMonsterBase::OnHealthChanged);
 
 		AbilitySystemComponent->AddLooseGameplayTag(OecGameplayTags::Character_Monster);
-		
-		UOecGameDataSubsystem* dataSub = GetGameInstance()->GetSubsystem<UOecGameDataSubsystem>();
-		if (dataSub && MonsterCode != NAME_None)
-		{
-			if (const FMonsterStaticData* monsterData = dataSub->GetMonsterData(MonsterCode))
-			{
-				AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetHealthAttribute(), monsterData->BaseHealth);
-				AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetMaxHealthAttribute(), monsterData->BaseHealth);
-				AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetAttackPowerAttribute(), monsterData->BaseDamage);
 
-				if (HasAuthority())
+		// 데이터가 없으면 어트리뷰트 세트 생성자의 기본값(체력 100, 공격력 10)을 그대로 쓴다
+		const FMonsterStaticData* monsterData = nullptr;
+		if (UOecGameDataSubsystem* dataSub = GetGameInstance()->GetSubsystem<UOecGameDataSubsystem>())
+		{
+			if (MonsterCode != NAME_None)
+			{
+				monsterData = dataSub->GetMonsterData(MonsterCode);
+			}
+		}
+
+		if (monsterData)
+		{
+			// 최대 체력을 먼저 올려야 현재 체력이 이전 최대치에 잘리지 않는다
+			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetMaxHealthAttribute(), monsterData->BaseHealth);
+			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetHealthAttribute(), monsterData->BaseHealth);
+			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetAttackPowerAttribute(), monsterData->BaseDamage);
+
+			if (HasAuthority())
+			{
+				for (TSubclassOf<UOecGameplayAbility> abilityClass : monsterData->DefaultAbilities)
 				{
-					for (TSubclassOf<UOecGameplayAbility> abilityClass : monsterData->DefaultAbilities)
+					if (abilityClass)
 					{
-						if (abilityClass)
-						{
-							AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(abilityClass, 1, INDEX_NONE, this));
-						}
+						AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(abilityClass, 1, INDEX_NONE, this));
 					}
 				}
-
-				UE_LOG(LogTemp, Log, TEXT("✅ %s 몬스터 스탯 초기화 완료! (체력: %f, 공격력: %f)"), *monsterData->MonsterName, monsterData->BaseHealth, monsterData->BaseDamage);
 			}
+
+			UE_LOG(LogTemp, Log, TEXT("✅ %s 몬스터 스탯 초기화 완료! (체력: %f, 공격력: %f)"), *monsterData->MonsterName, monsterData->BaseHealth, monsterData->BaseDamage);
 		}
 		else
 		{
-			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetHealthAttribute(), 100.0f);
-			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetMaxHealthAttribute(), 100.0f);
-			AbilitySystemComponent->SetNumericAttributeBase(UOecAttributeSetBase::GetAttackPowerAttribute(), 10.0f);
-			UE_LOG(LogTemp, Warning, TEXT("⚠️ 몬스터 코드가 설정되지 않았습니다! 기본값으로 세팅됨."));
+			UE_LOG(LogTemp, Warning, TEXT("⚠️ 몬스터 데이터가 없습니다 (코드: %s). 기본값으로 세팅됨."), *MonsterCode.ToString());
 		}
 	}
 }

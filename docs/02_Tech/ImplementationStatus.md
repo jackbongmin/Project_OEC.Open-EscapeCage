@@ -67,13 +67,13 @@
 2. ~~**체력 상한 하드코딩**~~ → **해결 (2026-11-14)**: `GetMaxHealth()`로 클램프. [TS-001](../03_Troubleshooting/TS-001_GAS_체력_클램프.md)
 3. **AttackPower 의미 불일치**: MMC는 퍼센트 보너스, 몬스터 공격은 고정 피해로 사용 ([DesignReview 2.13](../01_Design/DesignReview.md)).
 4. ~~**플레이어 체력 시작값 50**~~ → **해결 (2026-11-14)**: 덮어쓰기 코드 제거, 기본값 100 사용.
-5. **`MonsterBase::BeginPlay`의 중복 초기화**: 체력 100 설정 후 데이터로 다시 덮어쓰고, else 분기에서 또 100 설정.
+5. ~~**`MonsterBase::BeginPlay`의 중복 초기화**~~ → **해결 (2026-11-23)**: 100 덮어쓰기 두 곳을 지우고 어트리뷰트 세트 생성자 기본값(체력 100, 공격력 10)을 쓴다. 데이터는 최대 체력 → 체력 순으로 적용하고, 코드는 있는데 행이 없을 때도 경고를 출력한다.
 6. **Tick 남용**: 단말기는 Tick이 필요 없는데 켜져 있다. AI 컨트롤러 디버그 원뿔은 `bDrawSightDebug`로 끌 수 있게 했고, 죽은 몬스터는 Tick이 꺼진다 (2026-11-16). 출시 전 기본값을 false로 바꾼다.
 7. ~~**게임플레이 태그 문자열 조회**~~ → **해결 (2026-11-14)**: `OecGameplayTags` 네임스페이스의 네이티브 태그로 교체 (8곳). `DefaultGameplayTags.ini`의 태그 10개도 네이티브로 이전.
 8. **데이터 테이블 하드 레퍼런스**: `FItemStaticData`의 `UTexture2D*`, `UAnimMontage*`, `FMonsterStaticData`의 몽타주가 하드 레퍼런스라, 데이터 테이블을 로드하는 순간 모든 아이콘과 몽타주가 메모리에 올라간다.
 9. **로그 과다**: `LogTemp` + 이모지 로그가 발사·피격마다 출력된다. 전용 로그 카테고리로 분리 필요.
-10. **`OEC_TestClass`**: 사용하지 않는 테스트 클래스.
-12. **데이터 구조체 멤버 미초기화** (2026-11-14 에디터 로그에서 발견): `OecDataStruct.h`의 enum, float, 포인터 멤버 15개에 기본값이 없어 에디터 시작 시 `LogClass: Error: ... is not initialized properly`가 15줄 출력된다. 각 멤버에 기본값(`= 0.0f`, `= nullptr`, enum 첫 값)을 넣어 정리한다.
+10. ~~**`OEC_TestClass`**~~ → **해결 (2026-11-23)**: 삭제 (UObject가 아니고 참조 없음).
+12. ~~**데이터 구조체 멤버 미초기화**~~ (2026-11-14 에디터 로그에서 발견) → **해결 (2026-11-23)**: `OecDataStruct.h`의 enum, float, 포인터 멤버 15개에 기본값(`= 0.0f`, `= nullptr`, enum 첫 값)을 넣었다 (정신력 4개는 M2 때, 나머지 11개). 에디터 시작 시 `LogClass: Error: ... is not initialized properly`가 사라졌는지는 에디터 실행 후 확인.
 11. **저장소 용량**: `.uasset`/`.umap`을 일반 git으로 관리 중이고 `.git` 폴더가 1.3GB. Git LFS는 쓰지 않기로 결정했다 ([OptimizationBacklog](OptimizationBacklog.md)).
 
 ## 3. 블루프린트 쪽 확인이 필요한 것
