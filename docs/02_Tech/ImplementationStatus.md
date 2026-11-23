@@ -39,6 +39,7 @@
 | 풀링 | ✅ | `OecPoolingSubsystem` | 몬스터에 적용. 사망·반납 시 AI 시야·BT·어빌리티·이동 정지, 중복 반납 방지 ([TS-003](../03_Troubleshooting/TS-003_몬스터_사망_후_시야_유지.md)) |
 | 정신력 수치와 UI 바 | ⚠️ | `OecPlayerAttributeSet`, `OecStatPanelWidget` | 시작값 80, MaxSanity 100, 0~Max 클램프 추가 (M1). 답변·피격 감소와 단계 효과는 M2 |
 | 정신력 5단계 효과, 피격 30당 -5, 패닉 글자 깨짐 | 🔧 | `Components/OecSanityComponent`, `FSanityStaticData`, `OecTerminalBase::GarbleText` | 빌드 확인, 플레이 미확인 (2026-11-19). 데이터 테이블·GE 3개는 에디터 작업. [SanitySystem.md](SanitySystem.md) |
+| 체력 변화 화면 테두리 (회복 초록, 피해 빨강) | 🔧 | `UI/Ingame/OecHealthFeedbackWidget`, `OecHUD` | 화면 가장자리 그라데이션이 차올랐다 사라짐. 텍스처는 실행 시 코드로 생성 (에셋 불필요). 빌드 확인, 플레이 미확인 (2026-11-19) |
 | AnswerCount | ❌ | | TODO |
 | 플레이어 사망 | ❌ | | |
 | 엔딩 | ❌ | | |

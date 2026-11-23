@@ -6,6 +6,7 @@
 #include "UI/Ingame/OecInGameWidget.h"
 #include "Blueprint/UserWidget.h"
 #include "UI/Ingame/OecRunEndWidget.h"
+#include "UI/Ingame/OecHealthFeedbackWidget.h"
 #include "Subsystems/OecRunSubsystem.h"
 #include "Core/OecPlayerController.h"
 
@@ -20,6 +21,14 @@ void AOecHUD::BeginPlay()
 		{
 			InGameWidget->AddToViewport();
 		}
+	}
+
+	// 체력 변화 테두리는 HUD 아래(ZOrder -1)에 깔아 HUD 글자를 가리지 않게 한다
+	TSubclassOf<UOecHealthFeedbackWidget> feedbackClass = HealthFeedbackWidgetClass ? HealthFeedbackWidgetClass : TSubclassOf<UOecHealthFeedbackWidget>(UOecHealthFeedbackWidget::StaticClass());
+	HealthFeedbackWidget = CreateWidget<UOecHealthFeedbackWidget>(GetOwningPlayerController(), feedbackClass);
+	if (HealthFeedbackWidget)
+	{
+		HealthFeedbackWidget->AddToViewport(-1);
 	}
 
 	if (UOecRunSubsystem* runSubsystem = GetGameInstance()->GetSubsystem<UOecRunSubsystem>())

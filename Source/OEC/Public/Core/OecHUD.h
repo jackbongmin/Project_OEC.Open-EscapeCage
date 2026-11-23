@@ -12,6 +12,7 @@
  */
 class UOecInGameWidget;
 class UOecRunEndWidget;
+class UOecHealthFeedbackWidget;
 
 UCLASS()
 class OEC_API AOecHUD : public AHUD
@@ -38,6 +39,13 @@ protected:
 
 	UPROPERTY()
 	TObjectPtr<UOecRunEndWidget> RunEndWidget;
+
+	// 체력 변화 화면 테두리 (회복 초록, 피해 빨강). 비우면 C++ 기본 화면 사용
+	UPROPERTY(EditDefaultsOnly, Category = "OEC|UI")
+	TSubclassOf<UOecHealthFeedbackWidget> HealthFeedbackWidgetClass;
+
+	UPROPERTY()
+	TObjectPtr<UOecHealthFeedbackWidget> HealthFeedbackWidget;
 
 	UFUNCTION()
 	void OnRunEnded(EOecRunEndReason InReason, int32 InRunCount);

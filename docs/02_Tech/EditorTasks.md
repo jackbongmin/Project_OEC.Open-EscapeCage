@@ -14,7 +14,7 @@ C++만으로는 끝나지 않고 **언리얼 에디터에서 직접 해야 하�
 |---|---|---|
 | A. 페이즈 1 플레이 확인 전에 필요 | 12 | 0 |
 | B. 이전부터 남은 연결·확인 | 5 | 0 |
-| C. 선택 (연출) | 3 | 0 |
+| C. 선택 (연출) | 4 | 0 |
 | D. 완료 | - | 8 |
 
 ---
@@ -74,6 +74,8 @@ C++만으로는 끝나지 않고 **언리얼 에디터에서 직접 해야 하�
 - [ ] **C-1. 단말기 상태 연출**: 단말기 블루프린트의 `BP_OnTerminalStateChanged`에 가짜 탈출·조롱 문구 때의 소리·글리치 ([PhaseTransition.md](PhaseTransition.md))
 - [ ] **C-2. 전구 점등 소리**: `BP_StackBulb`의 `BP_OnLitChanged` (In Play Effect가 true일 때)
 - [ ] **C-3. 상태 아이콘 임포트**: `ProjectData/Icons/Status/png/` 10개 → HUD 아이콘 위젯을 만들 때 (`Content/01_OEC/06_UI/Icons/`에 이미 일부 가져온 것으로 보임)
+- [ ] **C-4. 체력 변화 테두리 조절**: 색·진하기·시간·두께를 바꾸고 싶을 때만. `OecHealthFeedbackWidget`을 부모로 위젯 블루프린트 `WBP_HealthFeedback` 생성 → 클래스 디폴트 (Class Defaults) › OEC | HealthFeedback에서 Heal Color, Damage Color, Max Opacity, Fade Out Seconds, Vignette Inner Radius 등 → HUD 블루프린트 › **Health Feedback Widget Class**에 지정. 하지 않아도 C++ 기본값으로 동작한다.
+  - 직접 만든 텍스처·머티리얼을 쓰려면 그 위젯에 Image `Img_Vignette`를 화면 전체로 배치하고 브러시에 지정 (색은 코드가 틴트로 입힘).
 
 ---
 
